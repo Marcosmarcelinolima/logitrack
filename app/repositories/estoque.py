@@ -16,7 +16,7 @@ CAMPOS_ORDENAVEIS = {
     "reservada": Estoque.reservada,
     "disponivel": DISPONIVEL,
 }
-
+  
 
 class EstoqueRepository:
     """Executa operações de leitura e escrita de estoque."""
@@ -34,6 +34,7 @@ class EstoqueRepository:
             consulta = consulta.where(DISPONIVEL > 0)
         return paginar(self.db, consulta, paginacao, CAMPOS_ORDENAVEIS, Estoque.id)
 
+    
     def por_id(self, id: int, bloquear: bool = False) -> Estoque | None:
         consulta = select(Estoque).where(Estoque.id == id)
         if bloquear:
@@ -41,18 +42,22 @@ class EstoqueRepository:
             consulta = consulta.with_for_update()
         return self.db.scalar(consulta)
 
+    
     def por_produto_local(self, produto_id: int, local: str) -> Estoque | None:
         consulta = select(Estoque).where(Estoque.produto_id == produto_id, Estoque.local == local)
         return self.db.scalar(consulta)
 
+    
     def por_produtos(self, produto_ids: list[int]) -> list[Estoque]:
         consulta = select(Estoque).where(Estoque.produto_id.in_(produto_ids)).order_by(Estoque.id)
         return list(self.db.scalars(consulta))
 
+    
     def existe_para_produto(self, produto_id: int) -> bool:
         consulta = select(Estoque.id).where(Estoque.produto_id == produto_id).limit(1)
         return self.db.scalar(consulta) is not None
 
+    
     def salvar(self, entidade: Estoque) -> Estoque:
         self.db.add(entidade)
         self.db.flush()
