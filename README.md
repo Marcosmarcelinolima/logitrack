@@ -465,3 +465,17 @@ INFO [logitrack-mcp] API POST /api/entregas -> 400 (Estoque insuficiente: dispon
 Prints da conversa com o agente: [docs/demo-mcp/](docs/demo-mcp/).
 
 O planejamento da carta (Entrega 01) está em [docs/plano-da-carta.md](docs/plano-da-carta.md).
+
+---
+
+## Extra: C5 — 📦 Arca (segundo tópico avançado)
+
+Além da carta sorteada, o projeto cumpre os 3 critérios de aceite da carta C5 (Aula 16 — Infraestrutura):
+
+| Critério da C5 | Onde está |
+|---|---|
+| Existe um `Dockerfile` que builda e roda a aplicação | `Dockerfile` da API (instala as dependências, aplica as migrações do Alembic e sobe o servidor) e `mcp_server/Dockerfile` (servidor MCP) |
+| Existe um `docker-compose.yml` subindo a aplicação junto do banco | `docker-compose.yml` com três serviços: `db` (PostgreSQL 16 com healthcheck), `api` e `mcp` |
+| `docker compose up` sobe o sistema completo, sem passos manuais extras | As variáveis do banco vêm do `.env` versionado, a API espera o banco ficar saudável e aplica as migrações sozinha. Ver [Como executar localmente](#como-executar-localmente) |
+
+Outros detalhes: imagens baseadas em `python:3.12-slim`, `.dockerignore` para não levar arquivos desnecessários para a imagem, e o volume `postgres_data` mantém os dados entre reinicializações.
