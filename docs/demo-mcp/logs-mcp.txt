@@ -1,0 +1,61 @@
+logitrack-mcp  | 2026-12-03 03:36:38,440 INFO [logitrack-mcp] Servidor MCP em http://0.0.0.0:8001/mcp usando a API http://api:8000
+logitrack-mcp  | INFO:     Started server process [1]
+logitrack-mcp  | INFO:     Waiting for application startup.
+logitrack-mcp  | 2026-12-03 03:36:38,451 INFO [logitrack-mcp] StreamableHTTP session manager started
+logitrack-mcp  | INFO:     Application startup complete.
+logitrack-mcp  | INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+logitrack-mcp  | INFO:     Shutting down
+logitrack-mcp  | INFO:     Waiting for application shutdown.
+logitrack-mcp  | 2026-12-03 03:59:27,550 INFO [logitrack-mcp] StreamableHTTP session manager shutting down
+logitrack-mcp  | INFO:     Application shutdown complete.
+logitrack-mcp  | INFO:     Finished server process [1]
+logitrack-mcp  | 2026-12-03 04:02:59,798 INFO [logitrack-mcp] Servidor MCP em http://0.0.0.0:8001/mcp usando a API http://api:8000
+logitrack-mcp  | INFO:     Started server process [1]
+logitrack-mcp  | INFO:     Waiting for application startup.
+logitrack-mcp  | 2026-12-03 04:02:59,818 INFO [logitrack-mcp] StreamableHTTP session manager started
+logitrack-mcp  | INFO:     Application startup complete.
+logitrack-mcp  | INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+logitrack-mcp  | 2026-12-03 04:13:48,280 INFO [logitrack-mcp] Created new transport with session ID: 21861ed272e14585a94147c0116d04ed
+logitrack-mcp  | INFO:     172.19.0.1:55046 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | INFO:     172.19.0.1:55046 - "POST /mcp HTTP/1.1" 202 Accepted
+logitrack-mcp  | INFO:     172.19.0.1:55056 - "GET /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | INFO:     172.19.0.1:55062 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | INFO:     172.19.0.1:55074 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | INFO:     172.19.0.1:58966 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | INFO:     172.19.0.1:58978 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:15:17,940 INFO [logitrack-mcp] Tool chamada: buscar_produtos(termo='café especial')
+logitrack-mcp  | 2026-12-03 04:15:17,942 INFO [logitrack-mcp] Tool chamada: buscar_produtos(termo='especial')
+logitrack-mcp  | 2026-12-03 04:15:17,962 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | 2026-12-03 04:15:17,967 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | INFO:     172.19.0.1:50522 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:15:22,822 INFO [logitrack-mcp] Tool chamada: consultar_disponibilidade(sku='CAF-001')
+logitrack-mcp  | 2026-12-03 04:15:22,827 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | 2026-12-03 04:15:22,833 INFO [logitrack-mcp] API GET /api/estoques -> 200
+logitrack-mcp  | INFO:     172.19.0.1:46412 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:18:01,750 INFO [logitrack-mcp] Tool chamada: consultar_disponibilidade(sku='CAF-001')
+logitrack-mcp  | INFO:     172.19.0.1:46428 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:18:01,753 INFO [logitrack-mcp] Tool chamada: buscar_produtos(termo='café especial')
+logitrack-mcp  | 2026-12-03 04:18:01,759 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | 2026-12-03 04:18:01,759 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | 2026-12-03 04:18:01,763 INFO [logitrack-mcp] API GET /api/estoques -> 200
+logitrack-mcp  | INFO:     172.19.0.1:55844 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:18:15,633 INFO [logitrack-mcp] Tool chamada: criar_entrega(estoque_id=1, quantidade=10, destinatario='Mercado Central', codigo='LOG-20261203041815-694A')
+logitrack-mcp  | 2026-12-03 04:18:15,645 INFO [logitrack-mcp] API POST /api/entregas -> 201
+logitrack-mcp  | INFO:     172.19.0.1:53070 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:19:19,158 INFO [logitrack-mcp] Tool chamada: despachar_entrega(codigo_rastreamento='LOG-20261203041815-694A')
+logitrack-mcp  | 2026-12-03 04:19:19,164 INFO [logitrack-mcp] API GET /api/entregas -> 200
+logitrack-mcp  | 2026-12-03 04:19:19,171 INFO [logitrack-mcp] API POST /api/entregas/3/despachar -> 200
+logitrack-mcp  | INFO:     172.19.0.1:38662 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:20:02,937 INFO [logitrack-mcp] Tool chamada: simular_demanda(pedidos=3, fator_pico=2.0)
+logitrack-mcp  | 2026-12-03 04:20:02,942 INFO [logitrack-mcp] API POST /api/simulacoes/demanda -> 200
+logitrack-mcp  | INFO:     172.19.0.1:58716 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:21:05,597 INFO [logitrack-mcp] Tool chamada: buscar_produtos(termo='café')
+logitrack-mcp  | INFO:     172.19.0.1:58726 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:21:05,599 INFO [logitrack-mcp] Tool chamada: consultar_disponibilidade(sku='CAF-001')
+logitrack-mcp  | 2026-12-03 04:21:05,602 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | 2026-12-03 04:21:05,604 INFO [logitrack-mcp] API GET /api/produtos -> 200
+logitrack-mcp  | 2026-12-03 04:21:05,607 INFO [logitrack-mcp] API GET /api/estoques -> 200
+logitrack-mcp  | INFO:     172.19.0.1:50610 - "POST /mcp HTTP/1.1" 200 OK
+logitrack-mcp  | 2026-12-03 04:22:18,661 INFO [logitrack-mcp] Tool chamada: criar_entrega(estoque_id=1, quantidade=1000, destinatario='Padaria Central', codigo='LOG-20261203042218-81A8')
+logitrack-mcp  | 2026-12-03 04:22:18,666 INFO [logitrack-mcp] API POST /api/entregas -> 400 (Estoque insuficiente: disponíveis 35, solicitadas 1000.)
+logitrack-mcp  | 2026-12-03 04:22:18,666 INFO [logitrack-mcp] Tool 'criar_entrega' failed: 'Error executing tool criar_entrega: A API do LogiTrack recusou a operação (HTTP 400): Estoque insuficiente: disponíveis 35, solicitadas 1000.'

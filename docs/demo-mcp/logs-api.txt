@@ -1,0 +1,24 @@
+api-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+api-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     172.19.0.1:35198 - "GET /docs HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:35198 - "GET /openapi.json HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:35202 - "POST /api/simulacoes/demanda HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:53076 - "GET /api/produtos?nome=especial&size=50&sort=nome%2Casc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:53070 - "GET /api/produtos?nome=caf%C3%A9+especial&size=50&sort=nome%2Casc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:40284 - "GET /api/produtos?sku=CAF-001&size=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:40292 - "GET /api/estoques?produto_id=1&size=100&sort=disponivel%2Cdesc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:51506 - "GET /api/produtos?nome=caf%C3%A9+especial&size=50&sort=nome%2Casc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:51504 - "GET /api/produtos?sku=CAF-001&size=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:51514 - "GET /api/estoques?produto_id=1&size=100&sort=disponivel%2Cdesc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:45344 - "POST /api/entregas HTTP/1.1" 201 Created
+api-1  | INFO:     172.19.0.4:54206 - "GET /api/entregas?codigo_rastreamento=LOG-20261203041815-694A&size=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:54216 - "POST /api/entregas/3/despachar HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:42942 - "POST /api/simulacoes/demanda HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:40148 - "GET /api/produtos?nome=caf%C3%A9&size=50&sort=nome%2Casc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:40152 - "GET /api/produtos?sku=CAF-001&size=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:40164 - "GET /api/estoques?produto_id=1&size=100&sort=disponivel%2Cdesc HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.4:41446 - "POST /api/entregas HTTP/1.1" 400 Bad Request
