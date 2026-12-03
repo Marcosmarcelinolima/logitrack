@@ -2,26 +2,41 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: logitrack
-      POSTGRES_USER: logitrack
-      POSTGRES_PASSWORD: logitrack
+      POSTGRES_DB: ${POSTGRES_DB:-logitrack}
+      POSTGRES_USER: ${POSTGRES_USER:-logitrack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-logitrack}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U logitrack -d logitrack"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-logitrack} -d ${POSTGRES_DB:-logitrack}"]
       interval: 5s
       timeout: 5s
       retries: 10
+
   api:
     build: .
     environment:
-      DATABASE_URL: postgresql+psycopg://logitrack:logitrack@db:5432/logitrack
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-logitrack}:${POSTGRES_PASSWORD:-logitrack}@db:5432/${POSTGRES_DB:-logitrack}
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
+
+  # Carta C3 (Segundo Cérebro): servidor MCP que expõe a API para agentes de IA.
+  mcp:
+    build: ./mcp_server
+    container_name: logitrack-mcp
+    environment:
+      LOGITRACK_API_URL: http://api:8000
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8001
+    ports:
+      - "8001:8001"
+    depends_on:
+      - api
+
 volumes:
   postgres_data:

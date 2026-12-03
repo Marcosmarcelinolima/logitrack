@@ -1,1 +1,0 @@
-"""Configuração e infraestrutura compartilhadas."""

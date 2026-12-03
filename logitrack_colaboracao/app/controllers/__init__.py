@@ -1,1 +1,0 @@
-"""Controladores HTTP da API."""

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "logitrack": {
+      "command": "docker",
+      "args": ["exec", "-i", "logitrack-mcp", "python", "server.py"]
+    }
+  }
+}
