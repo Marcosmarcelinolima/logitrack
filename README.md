@@ -67,13 +67,11 @@ O resultado mostra quais pedidos seriam atendidos ou recusados (e por quê), a t
 | **MCP Python SDK 2.3** (`mcp`) | **Servidor MCP da carta C3** | Spring AI MCP Server |
 
 ### Arquitetura
-
 ```
 Cliente HTTP (Postman/curl)  ─┐
                               ├─▶ Controller ─▶ Service ─▶ Repository ─▶ PostgreSQL
 Agente de IA ─▶ Servidor MCP ─┘   (rotas)      (regras)    (consultas)
 ```
-
 | Camada | Pasta | Papel |
 |---|---|---|
 | Entity | `app/entities/` | Modelos persistidos (SQLAlchemy) |
@@ -87,9 +85,7 @@ Agente de IA ─▶ Servidor MCP ─┘   (rotas)      (regras)    (consultas)
 | Servidor MCP | `mcp_server/` | Carta C3 |
 
 Cada entidade tem Service próprio com os métodos de CRUD: `buscar` (getOne), `listar` (getAll), `criar` (create), `atualizar` (update) e `excluir` (delete).
-
 ---
-
 ## Limitações do projeto
 
 - **Sem autenticação.** A carta C4 (JWT) não foi a sorteada, então todas as rotas e as tools do MCP que alteram dados (criar, despachar e confirmar entrega) ficam abertas. O servidor MCP foi pensado para uso local, em demonstração.
@@ -97,9 +93,7 @@ Cada entidade tem Service próprio com os métodos de CRUD: `buscar` (getOne), `
 - **A simulação considera só o saldo atual.** Ela não prevê reposição de estoque, prazos de transporte nem transferência entre centros de distribuição.
 - **Sem testes automatizados** (seriam a carta C2) e **sem deploy** em produção.
 - **Sem histórico de eventos.** A observação enviada nas transições de entrega é aceita, mas não é gravada, e não há data de despacho nem de entrega.
-
 ---
-
 ## Entidades
 
 ```mermaid
